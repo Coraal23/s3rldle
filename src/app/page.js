@@ -7,6 +7,7 @@ import GuessInput from "@/components/GuessInput"
 import { useGameState } from "@/lib/useGameState"
 import { useState } from "react"
 import Confetti from "@/components/Confetti"
+import { getDayIndex } from "@/lib/getDailySong"
 
 export default function Home() {
   const today = new Date().toISOString().split("T")[0] // "2026-09-27"
@@ -21,30 +22,49 @@ export default function Home() {
 
   const MAX_ATTEMPTS = 6
 
+
+  const syncToArchive = (newGuesses, isWon, songCorrect) => {
+  try {
+    const dayIndex = getDayIndex() // necesitas importar esto
+    localStorage.setItem(
+      `s3rldle_archive_${dayIndex}`,
+      JSON.stringify({
+        guesses: newGuesses,
+        attempt: newGuesses.length,
+        won: isWon,
+        lost: !isWon,
+        correctSong: songCorrect || null,
+      })
+    )
+  } catch (e) {}
+}
+
   const handleGuess = async (song) => {
-    const res = await fetch("/api/guess", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title: song.title,
-        attemptNumber: attempt,
-        maxAttempts: MAX_ATTEMPTS,
-      }),
-    })
-    const { isCorrect, correctTitle } = await res.json()
+  const res = await fetch("/api/guess", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      title: song.title,
+      attemptNumber: attempt,
+      maxAttempts: MAX_ATTEMPTS,
+    }),
+  })
+  const { isCorrect, correctTitle } = await res.json()
 
-    const newGuesses = [...guesses, { title: song.title, correct: isCorrect }]
-    setGuesses(newGuesses)
+  const newGuesses = [...guesses, { title: song.title, correct: isCorrect }]
+  setGuesses(newGuesses)
 
-    if (isCorrect) {
-      setWon(true)
-    } else if (newGuesses.length >= MAX_ATTEMPTS) {
-      setLost(true)
-      if (correctTitle) setCorrectSong(correctTitle) // 👈 guardamos el título
-    } else {
-      setAttempt((a) => a + 1)
-    }
+  if (isCorrect) {
+    setWon(true)
+    syncToArchive(newGuesses, true, null) // 👈
+  } else if (newGuesses.length >= MAX_ATTEMPTS) {
+    setLost(true)
+    if (correctTitle) setCorrectSong(correctTitle)
+    syncToArchive(newGuesses, false, correctTitle) // 👈
+  } else {
+    setAttempt((a) => a + 1)
   }
+}
 
 
   const handleSkip = async () => {
@@ -71,6 +91,7 @@ export default function Home() {
     if (newGuesses.length >= MAX_ATTEMPTS) {
       setLost(true)
       if (correctTitle) setCorrectSong(correctTitle)
+      syncToArchive(newGuesses, false, correctTitle)
     } else {
       setAttempt((a) => a + 1)
     }
