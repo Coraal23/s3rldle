@@ -9,7 +9,7 @@ export default function Confetti() {
       particleCount: 60,
       spread: 50,
       origin: { x: 0.5, y: 0.6 },
-      colors: ["#ffffff", "#a855f7", "#ec4899"],
+      colors: ["#ffffff", "#a855f7", "#e94d9b"],
       scalar: 0.8,
       gravity: 1.2,
       drift: 0,
