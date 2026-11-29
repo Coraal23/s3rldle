@@ -62,7 +62,6 @@ const songs = [
   { artist: "S3RL", title: "Transformers" , trackId: 405074665, spotifyId: "XXXXXXXXXXXXXXXXXXXXXXXX" },
   { artist: "S3RL", title: "Tell Me What You Want" , trackId: 6770670586, spotifyId: "XXXXXXXXXXXXXXXXXXXXXXXX" },
   { artist: "S3RL", title: "DJ Whore" , spotifyId: "XXXXXXXXXXXXXXXXXXXXXXXX" },
-  { artist: "S3RL", title: "Planet Rave" , spotifyId: "XXXXXXXXXXXXXXXXXXXXXXXX" },
   { artist: "S3RL", title: "Over the Rainbow" , trackId: 6770670016, spotifyId: "XXXXXXXXXXXXXXXXXXXXXXXX" },
   { artist: "S3RL", title: "I'll See You Again" , trackId: 1845838859, spotifyId: "XXXXXXXXXXXXXXXXXXXXXXXX" },
   { artist: "S3RL", title: "Kamehameha" , spotifyId: "XXXXXXXXXXXXXXXXXXXXXXXX" },
